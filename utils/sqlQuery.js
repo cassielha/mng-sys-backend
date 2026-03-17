@@ -38,3 +38,27 @@ export const updateEmployeeQuery = () => {
 export const deleteEmployeeQuery = () => {
     return `DELETE FROM employees_details WHERE id = $1`;
 }
+
+export const getEmployeesWithPaginationQuery = () => {
+    return `SELECT * FROM employees_details ORDER BY id LIMIT $1 OFFSET $2`;
+}
+
+export const getEmployeesCountQuery = () => {
+    return `SELECT COUNT(*) FROM employees_details`;
+}
+
+export const searchEmployeesByNameQuery = () => {
+    return `SELECT * FROM employees_details WHERE name ILIKE $1 ORDER BY id LIMIT $2 OFFSET $3`;
+}
+
+export const countSearchEmployeesByNameQuery = () => {
+    return `SELECT COUNT(*) FROM employees_details WHERE name ILIKE $1`;
+}
+
+export const createNameIndexQuery = () => {
+    return `CREATE INDEX IF NOT EXISTS idx_employee_name ON employees_details(name)`;
+}
+
+export const getEmployeeSuggestionsQuery = () => {
+    return `SELECT DISTINCT name FROM employees_details WHERE name ILIKE $1 ORDER BY name LIMIT 10`;
+}
